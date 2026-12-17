@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Тёмной темы нет: `dark:`-классы shadcn срабатывают только внутри .dark (никогда не ставится),
+   а не по системной настройке пользователя */
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Дизайн-токены LIORA (design/README.md) ──────────────────────────────────
+   Единственный источник цветов, шрифтов, размеров, радиусов и теней.
+   Суффикс -lg у размеров — значение для desktop (≥ lg), без суффикса — mobile. */
+@theme {
+  /* Стандартная палитра Tailwind отключена: в разметке доступны только токены */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-bg: #ffffff;
+  --color-surface-muted: #f4f2f1;
+  --color-surface-warm: #faf4f0;
+  --color-text: #1e1c1b;
+  /* Пары текст/фон держат WCAG AA 4.5:1 — tests/design/token-contrast.test.ts */
+  --color-text-muted: #736b65;
+  --color-accent: #d8b29f;
+  /* только декор: обводки и ховер заливок; для текста — --color-link */
+  --color-accent-strong: #b98c76;
+  --color-accent-soft: #f3e2d9;
+  /* текстовые ссылки, ховер текста, кольцо фокуса */
+  --color-link: #8a6250;
+  --color-border: #e7d0c3;
+  --color-border-subtle: #eee4de;
+  --color-danger: #c0563f;
+  --color-success: #6e8b6a;
+  /* --color-presentation (#A87A5D) намеренно не объявлен: только для фона макетов */
+
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 1.05;
+  --text-hero-lg: 4rem;
+  --text-hero-lg--line-height: 1.05;
+  --text-section: 1.875rem;
+  --text-section--line-height: 1.1;
+  --text-section-lg: 2.5rem;
+  --text-section-lg--line-height: 1.1;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-title-lg: 1.875rem;
+  --text-title-lg--line-height: 1.2;
+  --text-price: 1.25rem;
+  --text-price--line-height: 1.2;
+  --text-price-lg: 1.375rem;
+  --text-price-lg--line-height: 1.2;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.6;
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.6;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  /* меню шапки: 14 px макета плохо читались — 16 px по решению заказчика (после этапа 10) */
+  --text-menu: 1rem;
+  --text-menu--line-height: 1.4;
+  --text-menu--letter-spacing: 0.02em;
+  --text-logo: 1.375rem;
+  --text-logo--line-height: 1;
+  --text-logo--letter-spacing: 0.18em;
+  --text-logo-lg: 1.625rem;
+  --text-logo-lg--line-height: 1;
+  --text-logo-lg--letter-spacing: 0.18em;
+  /* подзаголовок логотипа: 9 px макета не читался — 11 / 12 px (после этапа 10) */
+  --text-logo-sub: 0.6875rem;
+  --text-logo-sub--line-height: 1.2;
+  --text-logo-sub-lg: 0.75rem;
+  --text-logo-sub-lg--line-height: 1.2;
+  /* декоративное «404» на странице «не найдено» */
+  --text-giant: clamp(6rem, 22vw, 11rem);
+  --text-giant--line-height: 1;
+  /* цифра в счётчике избранного и корзины над иконкой шапки */
+  --text-badge: 0.625rem;
+  --text-badge--line-height: 1;
+  /* каллиграфическая заглавная относительно размера заголовка */
+  --text-initial: 1.5em;
+  --text-initial--line-height: 1;
+  --text-initial-hero: 1.4em;
+  --text-initial-hero--line-height: 1;
+
+  --container-shop: 1200px;
+  --spacing-section: 3.5rem;
+  --spacing-section-lg: 6rem;
+
+  --radius-field: 2px;
+  --radius-card-arch: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-dropdown: 0 8px 24px rgb(30 28 27 / 0.06);
+
+  --animate-spin-slow: spin-slow 20s linear infinite;
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Шрифты подключаются через next/font в src/app/layout.tsx */
+@theme inline {
+  --font-script: var(--font-marck-script), cursive;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-jost), system-ui, sans-serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-heading: var(--font-jost), system-ui, sans-serif;
+}
+
+/* ─── Семантические переменные shadcn/ui → токены бренда ─────────────────────
+   accent и border совпадают по имени с токенами бренда и берутся из @theme выше. */
+:root {
+  --radius: 0.5rem;
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-bg);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-bg);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-text);
+  --primary-foreground: var(--color-bg);
+  --secondary: var(--color-surface-warm);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface-muted);
+  --muted-foreground: var(--color-text-muted);
+  --accent-foreground: var(--color-text);
+  --destructive: var(--color-danger);
+  --input: var(--color-border);
+  --ring: var(--color-link);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Контейнер витрины: контент 1200px, поля 16px (mobile) / 40px (desktop) */
+@utility container-shop {
+  width: 100%;
+  max-width: calc(var(--container-shop) + 2rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 64rem) {
+    max-width: calc(var(--container-shop) + 5rem);
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Горизонтальные карусели (галерея товара, Instagram) — без видимой полосы прокрутки */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Текст контентных страниц (/about, /info/*, /privacy) — типографика без плагина */
+@utility prose-liora {
+  max-width: 46rem;
+
+  & > * + * {
+    margin-top: 1rem;
+  }
+  & > :first-child {
+    margin-top: 0;
+  }
+  & h2 {
+    margin-top: 2.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: 500;
+  }
+  & h3 {
+    margin-top: 1.75rem;
+    font-weight: 500;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.25rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
+  & li::marker {
+    color: var(--color-accent-strong);
+  }
+  & a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    font-weight: 500;
+  }
+
+  @media (width >= 64rem) {
+    & h2 {
+      font-size: var(--text-title-lg);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Видимый фокус с клавиатуры у всего, где компонент не задал свой (TECH.md §11.2.9):
+     сплошная линия цвета link — 5.33:1 к белому (кольцу фокуса нужно ≥ 3:1) */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  html {
+    @apply font-body;
+  }
+  body {
+    @apply bg-bg text-body font-light text-text antialiased lg:text-body-lg;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
